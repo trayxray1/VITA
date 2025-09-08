@@ -1,0 +1,4 @@
+---
+files_to_copy:
+  - { src: example1.txt }
+  - { src: example2.conf, dest: config.conf } 

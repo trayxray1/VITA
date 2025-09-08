@@ -1,0 +1,6 @@
+---
+- name: Apply server role
+  hosts: server
+  become: true
+  roles:
+    - server 

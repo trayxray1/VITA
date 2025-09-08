@@ -1,0 +1,22 @@
+---
+- name: Ensure target directory exists
+  ansible.builtin.file:
+    path: /opt/example
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Copy multiple files to server using loop
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "/opt/example/{{ item.dest | default(item.src | basename) }}"
+    owner: root
+    group: root
+    mode: '0644'
+  loop: "{{ files_to_copy }}"
+
+- name: Show copied files
+  ansible.builtin.debug:
+    msg: "Copied {{ item.dest | default(item.src | basename) }}"
+  loop: "{{ files_to_copy }}" 
